@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "enums": {
+    "Action": [
+      "toggle_play",
+      "seek_back",
+      "seek_forward",
+      "scrub",
+      "live_edge",
+      "previous",
+      "next",
+      "mute",
+      "skip_intro",
+      "skip_credits",
+      "audio",
+      "subtitles",
+      "caption_style",
+      "quality",
+      "episodes",
+      "autoplay",
+      "speed",
+      "fullscreen",
+      "exit"
+    ],
+    "Surface": [
+      "transport",
+      "overlay",
+      "menu",
+      "header"
+    ],
+    "Availability": [
+      "enabled",
+      "disabled",
+      "hidden"
+    ],
+    "Change": [
+      "instant",
+      "restart"
+    ],
+    "TrackKind": [
+      "audio",
+      "subtitle",
+      "caption",
+      "description"
+    ],
+    "Source": [
+      "embedded",
+      "external"
+    ],
+    "Evidence": [
+      "offered",
+      "observed",
+      "achieved"
+    ],
+    "Tier": [
+      "unknown",
+      "sd",
+      "hd",
+      "fhd",
+      "uhd"
+    ],
+    "Device": [
+      "keyboard",
+      "remote",
+      "touch",
+      "gamepad"
+    ],
+    "Context": [
+      "playback",
+      "navigation",
+      "dialog"
+    ]
+  },
+  "records": {
+    "Control": {
+      "action": "Action",
+      "surface": "Surface",
+      "state": "Availability",
+      "reason": "text?",
+      "label": "text"
+    },
+    "Track": {
+      "id": "text",
+      "kind": "TrackKind",
+      "label": "text",
+      "language": "text?",
+      "selected": "bool",
+      "source": "Source",
+      "sync_warning": "bool",
+      "change": "Change",
+      "restart_reason": "text?"
+    },
+    "QualityOption": {
+      "id": "text",
+      "automatic": "bool",
+      "selected": "bool",
+      "height": "int?",
+      "bitrate_kbps": "int?",
+      "change": "Change",
+      "restart_reason": "text?"
+    },
+    "Measurement": {
+      "evidence": "Evidence",
+      "width": "int?",
+      "height": "int?",
+      "bitrate_kbps": "int?",
+      "tier": "Tier",
+      "hdr": "bool?",
+      "codec": "text?"
+    },
+    "Accessibility": {
+      "captions": "bool",
+      "audio_description": "bool",
+      "text_percent": "int",
+      "high_contrast": "bool",
+      "reduce_motion": "bool"
+    },
+    "Binding": {
+      "device": "Device",
+      "context": "Context",
+      "key": "text",
+      "action": "Action"
+    }
+  },
+  "placement": {
+    "toggle_play": "transport",
+    "seek_back": "transport",
+    "seek_forward": "transport",
+    "scrub": "transport",
+    "live_edge": "transport",
+    "previous": "transport",
+    "next": "transport",
+    "mute": "transport",
+    "skip_intro": "overlay",
+    "skip_credits": "overlay",
+    "audio": "menu",
+    "subtitles": "menu",
+    "caption_style": "menu",
+    "quality": "menu",
+    "episodes": "menu",
+    "autoplay": "menu",
+    "speed": "menu",
+    "fullscreen": "header",
+    "exit": "header"
+  },
+  "defaults": {
+    "keyboard": {
+      "left": "seek_back",
+      "right": "seek_forward",
+      "back": "exit",
+      "space": "toggle_play",
+      "f": "fullscreen",
+      "c": "subtitles"
+    },
+    "remote": {
+      "left": "seek_back",
+      "right": "seek_forward",
+      "back": "exit",
+      "play_pause": "toggle_play",
+      "live": "live_edge"
+    }
+  }
+}

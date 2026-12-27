@@ -1,0 +1,50 @@
+# Player UX contracts
+
+One vocabulary for a media player's interface across browsers, TVs and native apps.
+[contract.json](contract.json) defines v1. Use the files in [generated](generated/)
+individually; no generator or runtime library needs to ship with your app.
+
+```json
+{"device":"remote","context":"playback","key":"left","action":"seek_back"}
+```
+
+This `Binding` maps a normalized button to a command, not to a hardware code.
+For example, both a keyboard arrow and a directional pad can produce `left`.
+
+## Rules for adapters
+
+* **Controls:** Use `placement` for the default surface. A disabled control must
+  explain why in `reason`; hide only actions that do not apply to this content
+  or device. Give every visible control an accessible, localized `label`.
+* **Input:** `defaults` applies only in playback. In navigation and dialogs,
+  arrows move focus, confirm activates the focused item and back dismisses the
+  top layer first. Never dispatch a playback shortcut for a consumed event.
+  Keep visible controls reachable by directional navigation. Restore focus on close.
+* **Tracks:** IDs are stable within an item. Use BCP 47 language tags or null.
+  Permit at most one selected audio/description and one subtitle/caption.
+  Announce sync warnings and disclose a restart before selection. For both
+  track and quality changes `restart_reason` is nonempty iff `change` is `restart`.
+* **Quality:** An automatic option is a policy, not a measurement. Dimensions
+  are positive pixels, rates positive decimal kbit/s; use null when unknown.
+  Height bands start at 1 (sd), 720 (hd), 1080 (fhd) and 2160 (uhd); null
+  means unknown. Keep offered renditions separate from observed output.
+  Only mark decoded main-program frames achieved. Never block playback on sampling.
+* **Accessibility:** Apply text scale as a positive percentage of the default.
+  Respect reduced motion and contrast independently. Caption and description
+  preferences express intent, not proof that a matching track exists.
+
+## Representation and development
+
+All record fields are required. `?` means nullable, not absent. `int` is a signed
+32-bit integer; `text` and `bool` are JSON strings and booleans. Use exact field
+names and enum strings (`.value` in Python, `.wire` in Kotlin, `.wire()` in Rust,
+string literals in TypeScript). Bindings are types, not runtime validators or
+serializers. Validate external data in the adapter. Negotiate a new version
+before changing fields or adding cases to closed enums.
+
+Edit the JSON, then run `python3 generate.py` (Python 3.9+). Commit all four
+outputs. `python3 generate.py --check` detects drift; `python3 -m unittest -v`
+checks coverage and defaults. [CI](.github/workflows/check.yml) also compiles
+and executes the examples in `tests/` with TypeScript/Node, Rust and Kotlin/JVM.
+
+MIT licensed.

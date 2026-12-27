@@ -1,0 +1,30 @@
+name: Contract
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  bindings:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Python and generated file drift
+        run: |
+          mkdir -p .build
+          python3 generate.py --check
+          python3 -m compileall -q generated
+          python3 -m unittest -v
+      - name: TypeScript
+        run: |
+          npx --yes --package typescript@5.9.3 tsc --strict --target es2020 --module commonjs --outDir .build tests/smoke.ts
+          node .build/tests/smoke.js
+      - name: Rust
+        run: |
+          rustc --edition=2021 --test tests/smoke.rs -o .build/rust-test
+          .build/rust-test
+      - name: Kotlin JVM
+        run: |
+          kotlinc generated/Player.kt tests/Smoke.kt -include-runtime -d .build/test.jar
+          java -jar .build/test.jar
