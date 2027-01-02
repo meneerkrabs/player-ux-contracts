@@ -87,3 +87,13 @@ to discard the history and restart the clock. No timers or automatic retries.
 ticks remain. Pass `null` for an unknown total to skip the second check.
 Use nonnegative safe integers in one unit. Invalid or out-of-range input
 returns `null` (restart). Check completion separately before calling.
+
+## Latest task
+
+Create one `LatestTask` from `./latest-task` per independent lane. Call
+`start()` to supersede earlier tasks. Check the returned `current()` before
+applying asynchronous results and call `finish()` in a finally block. Finishing
+clears `busy` only for the matching task and does not invalidate observers.
+`observe()` captures a freshness check without starting work. `cancel()`
+invalidates checks, while `close()` also prevents future starts. Neither
+stops underlying I/O.
