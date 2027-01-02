@@ -62,3 +62,12 @@ checks coverage and defaults. [CI](.github/workflows/check.yml) also compiles
 and executes the examples in `tests/` with TypeScript/Node, Rust and Kotlin/JVM.
 
 MIT licensed.
+
+## Frame stall detector
+
+Create `new FrameStall(windowMs, advanceMs)` from `./frame-stall` per attempt,
+using positive safe integers. Feed `sample(timeMs, frameCount, positionMs)`
+nonnegative safe integers during active playback. It returns true once when
+both thresholds have been reached since the last frame count change.
+Invalid samples clear the baseline; backward jumps restart it. Create a fresh
+detector after pauses, seeks or source changes. No timers or DOM required.
