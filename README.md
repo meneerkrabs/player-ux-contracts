@@ -71,3 +71,11 @@ nonnegative safe integers during active playback. It returns true once when
 both thresholds have been reached since the last frame count change.
 Invalid samples clear the baseline; backward jumps restart it. Create a fresh
 detector after pauses, seeks or source changes. No timers or DOM required.
+
+## Retry window
+
+`new RetryWindow(limit, span)` from `./retry-window` accepts up to `limit`
+attempts in `[tick - span, tick]`. `take(tick)` returns a boolean; denials
+advance the clock but consume no slots. Zero limit disables attempts. Use
+nonnegative safe integers and nondecreasing ticks in one unit. Call `reset()`
+to discard the history and restart the clock. No timers or automatic retries.
