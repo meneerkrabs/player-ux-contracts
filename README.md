@@ -79,3 +79,11 @@ attempts in `[tick - span, tick]`. `take(tick)` returns a boolean; denials
 advance the clock but consume no slots. Zero limit disables attempts. Use
 nonnegative safe integers and nondecreasing ticks in one unit. Call `reset()`
 to discard the history and restart the clock. No timers or automatic retries.
+
+## Resume point
+
+`resumePoint(at, total, minimum, remaining)` from `./resume-point` returns
+`at` when at least `minimum` ticks have elapsed and at least `remaining`
+ticks remain. Pass `null` for an unknown total to skip the second check.
+Use nonnegative safe integers in one unit. Invalid or out-of-range input
+returns `null` (restart). Check completion separately before calling.
