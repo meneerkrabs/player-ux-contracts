@@ -97,3 +97,12 @@ clears `busy` only for the matching task and does not invalidate observers.
 `observe()` captures a freshness check without starting work. `cancel()`
 invalidates checks, while `close()` also prevents future starts. Neither
 stops underlying I/O.
+
+## Focus return
+
+`restore(layout, saved)` from `./focus-return` takes an insertion-ordered
+map of row names to item names and a nullable `{ row, item, column }`.
+Prefer the item in its original row, then its first appearance elsewhere,
+then the old column in the original row (truncate and clamp; nonfinite
+means zero). Otherwise return the first available item, or `null` for an
+empty layout. Columns are zero-based. No DOM or persistence required.
