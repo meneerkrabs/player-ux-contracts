@@ -1,5 +1,19 @@
 # Player UX contracts
 
+## Optional TypeScript back navigation
+
+Use `createBackOwnerStack()` from `back-stack.ts` independently of the generated
+bindings. `register(handler)` returns an idempotent release function. Call
+`dispatch()` once per press: newest first, stop at `true`, skip throwing handlers.
+If none consume the press, fall back to normal navigation. Registrations made
+during dispatch start on the next press. Release on unmount.
+
+```sh
+npx --yes --package typescript@5.9.3 tsc --strict --target es2020 --module commonjs --outDir .build tests/back-stack.ts && node .build/tests/back-stack.js
+```
+
+## Bindings
+
 One vocabulary for a media player's interface across browsers, TVs and native apps.
 [contract.json](contract.json) defines v1. Use the files in [generated](generated/)
 individually; no generator or runtime library needs to ship with your app.
